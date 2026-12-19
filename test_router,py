@@ -1,0 +1,82 @@
+
+from graph import app
+
+
+# Initial customer input
+initial_state = {
+
+    # Customer information
+    "customer_id": "CUST-1001",
+    "conversation_id": "CONV-1001",
+
+    # Customer query
+    "customer_query": (
+        "I was charged twice for my subscription. "
+        "Please help me get my extra payment refunded."
+    ),
+
+    "conversation_history": [],
+
+    # AI analysis
+    "intent": "",
+    "sentiment": "",
+    "priority": "",
+
+    # Agent routing
+    "selected_agent": "",
+
+    # Agent response
+    "response": "",
+    "draft_response": "",
+
+    # Quality checker
+    "is_valid": False,
+    "retry_count": 0,
+
+    # Human escalation
+    "requires_human": False,
+
+    # Ticket management
+    "ticket_id": "",
+    "ticket_status": "",
+    "ticket_summary": "",
+
+    # Error handling
+    "error": ""
+}
+
+
+# Execute complete NOVA workflow
+print("\n========== STARTING NOVA ==========\n")
+
+result = app.invoke(initial_state)
+
+
+# Display final results
+print("\n========== NOVA WORKFLOW RESULTS ==========\n")
+
+print("Customer Query:")
+print(result["customer_query"])
+
+print("\nDetected Intent:")
+print(result["intent"])
+
+print("\nDetected Sentiment:")
+print(result["sentiment"])
+
+print("\nDetected Priority:")
+print(result["priority"])
+
+print("\nSelected Specialist:")
+print(result["selected_agent"])
+
+print("\nGenerated Draft Response:")
+print(result["draft_response"])
+
+print("\nQuality Checker Result:")
+print(result["is_valid"])
+
+print("\nQuality Checker Feedback:")
+print(result["error"])
+
+print("\n========== NOVA EXECUTION COMPLETED ==========\n")
